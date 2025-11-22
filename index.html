@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Apex Adaptation Capital – Apex Yield Note AYN-12™</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Apex Adaptation Capital issues the Apex Yield Note AYN-12™, a private credit instrument focused on exotic automotive repair shops." />
+  <style>
+    :root {
+      --bg-dark: #070b12;
+      --bg-section: #0f1520;
+      --bg-card: #151b28;
+      --text-main: #f6f7fb;
+      --text-muted: #b5bfd3;
+      --accent-gold: #f5c451;
+      --accent-soft: rgba(245, 196, 81, 0.1);
+      --border-soft: #252b3a;
+      --error: #ff5a5f;
+      --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #151c2c 0, #05070b 55%, #020308 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(5, 7, 11, 0.96), rgba(5, 7, 11, 0.9), transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 196, 81, 0.5);
+      background: radial-gradient(circle at 30% 0%, #f5c451, #7a5b1c 48%, #1b1206 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #050608;
+      box-shadow: 0 0 25px rgba(245, 196, 81, 0.55);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo-text-main {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a:hover::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-gold), transparent);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 196, 81, 0.6);
+      background: rgba(5, 7, 11, 0.7);
+      color: var(--accent-gold);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(245, 196, 81, 0.08);
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(245, 196, 81, 0.35);
+    }
+
+    /* LAYOUT CORE */
+    main {
+      flex: 1;
+    }
+
+    .section {
+      padding: 60px 20px;
+    }
+
+    .section-alt {
+      background: radial-gradient(circle at top, #121827 0, #05070b 70%);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 70px 20px 60px;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--accent-gold), #ffe7a6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-gold), #f8d57b);
+      color: #1b1304;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+      box-shadow: 0 0 22px rgba(245, 196, 81, 0.6);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px rgba(245, 196, 81, 0.7);
+    }
+
+    .btn-secondary {
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(10, 13, 20, 0.9);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(16, 21, 34, 1);
+      border-color: rgba(245, 196, 81, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      box-shadow: 0 0 12px rgba(245, 196, 81, 0.8);
+    }
+
+    /* HERO RIGHT CARD */
+    .hero-card {
+      border-radius: 18px;
+      border: 1px solid rgba(245, 196, 81, 0.18);
+      background: radial-gradient(circle at top left, var(--accent-soft), #060912);
+      padding: 20px 18px;
+      box-shadow: 0 0 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-note-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(4, 239, 157, 0.08);
+      border: 1px solid rgba(4, 239, 157, 0.5);
+      color: #9cfbd4;
+    }
+
+    .hero-card-main {
+      padding-top: 4px;
+    }
+
+    .hero-card-main h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .hero-card-main p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hero-stat {
+      padding: 10px 10px;
+      border-radius: 10px;
+      background: rgba(13, 18, 30, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .hero-stat-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .hero-stat-value {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero-stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.06);
+      margin-top: 4px;
+    }
+
+    .hero-foot-text {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .hero-foot-pill {
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(245, 196, 81, 0.16);
+      border: 1px solid rgba(245, 196, 81, 0.5);
+      color: var(--accent-gold);
+    }
+
+    /* GENERIC SECTION STYLES */
+    .section-header {
+      max-width: 700px;
+      margin-bottom: 26px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* SPLIT SECTIONS */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      padding: 18px 18px 16px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-list {
+      list-style: none;
+      margin-top: 6px;
+    }
+
+    .card-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .card-list li::before {
+      content: "•";
+      color: var(--accent-gold);
+      font-size: 14px;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    /* THREE COLUMN GRID */
+    .triple-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .pill-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .pill-strong {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    /* FOOTER / DISCLAIMER */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      background: #030409;
+      padding: 20px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .footer-bottom {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .split,
+      .triple-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding-top: 60px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-title {
+        font-size: 27px;
+      }
+      .hero {
+        padding: 52px 16px 40px;
+      }
+      .section {
+        padding: 40px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav">
+      <div class="nav-left">
+        <div class="logo-mark">A</div>
+        <div class="logo-text">
+          <div class="logo-text-main">Apex Adaptation Capital</div>
+          <div class="logo-text-sub">Private Credit • Yield Discipline</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#note">Apex Yield Note</a>
+        <a href="#shops">For Shops</a>
+        <a href="#investors">For Investors</a>
+        <a href="#about">About Apex</a>
+        <a href="#compliance">Compliance</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn-outline" onclick="document.getElementById('shops').scrollIntoView({behavior:'smooth'})">
+          See if you qualify
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="note">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-kicker">Private Credit • Exotic Automotive Vertical</div>
+          <h1 class="hero-title">
+            We don’t fund chaos.<br />
+            We fund <span>discipline.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Apex Adaptation Capital issues the <strong>Apex Yield Note AYN-12™</strong> — a private credit
+            instrument engineered to protect investors while giving qualified exotic repair shops a structured,
+            disciplined path to capital.
+          </p>
+          <div class="hero-cta">
+            <button class="btn-primary" onclick="document.getElementById('shops').scrollIntoView({behavior:'smooth'})">
+              For Exotic Repair Shops
+            </button>
+            <button class="btn-secondary" onclick="document.getElementById('investors').scrollIntoView({behavior:'smooth'})">
+              For Private Investors
+            </button>
+          </div>
+          <div class="hero-meta">
+            <span><span class="dot"></span> 12-month yield note structure (AYN-12™)</span>
+            <span>Discipline-based underwriting • Zero tolerance</span>
+          </div>
+        </div>
+
+        <!-- Right side hero card -->
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="hero-card-title">Apex Yield Note AYN-12™</div>
+            <div class="hero-note-pill">Private Credit Instrument</div>
+          </div>
+          <div class="hero-card-main">
+            <h3>Vertical: Exotic Automotive Repair</h3>
+            <p>
+              Capital is allocated only to shops that pass Apex underwriting and accept strict rules, policies,
+              and payment behavior standards.
+            </p>
+
+            <div class="hero-card-grid">
+              <div class="hero-stat">
+                <div class="hero-stat-label">Monthly Yield</div>
+                <div class="hero-stat-value">5%</div>
+                <div class="hero-stat-sub">of funded capital (targeted)</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-label">Term</div>
+                <div class="hero-stat-value">12 mo</div>
+                <div class="hero-stat-sub">structured note cycle</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-label">End-Term Event</div>
+                <div class="hero-stat-value">80%</div>
+                <div class="hero-stat-sub">principal payout (targeted)</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-label">Minimum Size</div>
+                <div class="hero-stat-value">$25K</div>
+                <div class="hero-stat-sub">per note allocation</div>
+              </div>
+            </div>
+
+            <div class="hero-card-footer">
+              <div class="hero-foot-text">
+                1st–10th payment window • 5-day late → mandatory mediation • 7-day post-mediation → acceleration.
+              </div>
+              <div class="hero-foot-pill">Zero-tolerance discipline</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT IS THE NOTE -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">The Instrument</div>
+          <h2 class="section-title">What is the Apex Yield Note AYN-12™?</h2>
+          <p class="section-body">
+            The Apex Yield Note AYN-12™ is a fixed-term private credit instrument used exclusively with
+            pre-vetted exotic and performance automotive repair shops. It exists to enforce discipline,
+            eliminate games around payments, and provide structured yield potential to private investors
+            who would never touch this vertical without a protection framework.
+          </p>
+        </div>
+        <div class="split">
+          <div class="card">
+            <h3>Core Structure</h3>
+            <p>
+              AYN-12™ is not a loan product and not a retail investment. It is a vertical private credit note
+              with clear obligations, strict timing, and commercial enforcement mechanics.
+            </p>
+            <ul class="card-list">
+              <li>12-month note term, engineered for discipline and exit clarity.</li>
+              <li>Target 5% monthly distributions on funded capital (subject to performance).</li>
+              <li>Target 80% principal event at maturity, defined in the note agreement.</li>
+              <li>Mandatory 1st–10th payment window; 5-day late = automatic mediation.</li>
+              <li>Failure to comply with mediation outcome → full acceleration & enforcement.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Why this vertical?</h3>
+            <p>
+              Exotic & performance repair shops often show strong daily cashflow, high ticket invoices, and
+              repeat clientele — yet they sit outside traditional lending rails.
+            </p>
+            <ul class="card-list">
+              <li>Banks struggle with cash-heavy, complex service revenue.</li>
+              <li>MCA lenders introduce predatory pressure and daily drain.</li>
+              <li>Investors avoid the space due to lack of structure and enforcement.</li>
+              <li>Apex inserts rules, policies, and behavior standards between shops and capital.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR SHOPS -->
+    <section class="section" id="shops">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">For Exotic Repair Shops</div>
+          <h2 class="section-title">Capital for serious shops only.</h2>
+          <p class="section-body">
+            We don’t chase every shop. Apex is built for operators who already run a real business and are ready
+            to operate under strict discipline. If you can’t follow rules, you can’t touch the note.
+          </p>
+        </div>
+        <div class="split">
+          <div class="card">
+            <h3>Eligibility Snapshot</h3>
+            <p>
+              Before any discussion of capital, every shop must clear the Apex underwriting baseline.
+              There are no shortcuts, no exceptions, and no emotional negotiations.
+            </p>
+            <ul class="card-list">
+              <li>12+ months of verifiable financials and bank/merchant statements.</li>
+              <li>Consistent revenue and Cashflow Coverage Requirement (CCR) to service note obligations.</li>
+              <li>Ability to operate within strict 1st–10th payment windows.</li>
+              <li>Agreement to Apex Rules & Policies, including documentation integrity and professional communication.</li>
+              <li>Zero tolerance for late behavior, off-books routing, or mixed personal/business payments.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What you gain</h3>
+            <p>
+              If your shop is disciplined, the Apex Yield Note gives you a path to capital without fighting with
+              banks or drowning in MCA stacks.
+            </p>
+            <ul class="card-list">
+              <li>Structured access to private capital via a formal note framework.</li>
+              <li>Clear expectations, clear timing, clear obligations.</li>
+              <li>No daily MCA withdrawals attacking your operating cashflow.</li>
+              <li>A professional, disciplined relationship with investors who respect structure.</li>
+            </ul>
+            <p style="font-size: 12px; margin-top: 8px; color: var(--text-muted);">
+              To begin, request the Apex Business Qualification Packet and review every requirement carefully.
+              Only shops that can comply in full are considered.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR INVESTORS -->
+    <section class="section section-alt" id="investors">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">For Private Investors</div>
+          <h2 class="section-title">You don’t take shop risk. You take note risk.</h2>
+          <p class="section-body">
+            Apex does not sell securities, pool funds, or custody capital. Our role is structure and enforcement.
+            Investors who participate in note allocations rely on the Apex framework to seek yield in a vertical
+            they would normally never touch.
+          </p>
+        </div>
+        <div class="split">
+          <div class="card">
+            <h3>Protection by Design</h3>
+            <p>
+              The Apex Yield Note AYN-12™ is built to protect capital primarily from behavior — the late payments,
+              excuses, and games that destroy unstructured deals.
+            </p>
+            <ul class="card-list">
+              <li>Formal note agreement with defined obligations and payment timeline.</li>
+              <li>Strict underwriting rules and behavioral policies binding on the Business.</li>
+              <li>Mandatory mediation 5 business days after missed payment, with 7-day payout requirement.</li>
+              <li>Acceleration clause: violation of mediation terms → full balance due.</li>
+              <li>Commercial dispute framework for enforcement where appropriate.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Role of Apex</h3>
+            <p>
+              Apex Adaptation Capital operates as the structuring & enforcement agent between Investors and Businesses.
+            </p>
+            <ul class="card-list">
+              <li>We underwrite, qualify, and monitor exotic repair shops.</li>
+              <li>We structure note terms and ensure rules & policies are understood up front.</li>
+              <li>We enforce discipline around timing, documentation, and digital footprint consistency.</li>
+              <li>We trigger mediation and note acceleration when obligations are not respected.</li>
+            </ul>
+            <p style="font-size: 12px; margin-top: 8px; color: var(--text-muted);">
+              Investors should obtain independent legal, tax, and financial advice before entering any private
+              credit arrangement or note allocation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW APEX FITS -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Apex Role</div>
+          <h2 class="section-title">Apex doesn’t sell money. Apex enforces respect for money.</h2>
+          <p class="section-body">
+            At its core, Apex was built to make sure capital is never disrespected again. We don’t rely on
+            charisma, promises, or blind trust. We rely on rules, policies, documentation, and consequences.
+          </p>
+        </div>
+        <div class="triple-grid">
+          <div class="card">
+            <div class="pill-label">1. Business</div>
+            <div class="pill-strong">Exotic / Performance Repair Shop</div>
+            <p>
+              The operator seeking capital. Must submit full financials, agree to Apex Rules & Policies,
+              and accept a zero-tolerance standard around behavior and payment discipline.
+            </p>
+          </div>
+          <div class="card">
+            <div class="pill-label">2. Apex</div>
+            <div class="pill-strong">Structuring & Enforcement Agent</div>
+            <p>
+              Designs the note, underwrites the shop, enforces the rules, monitors compliance, and
+              triggers mediation / acceleration when obligations are not met. Apex does not custody capital.
+            </p>
+          </div>
+          <div class="card">
+            <div class="pill-label">3. Investor</div>
+            <div class="pill-strong">Private Capital Provider</div>
+            <p>
+              Allocates capital directly into note-backed deals, relying on the Apex framework for structure.
+              Not investing in a story — investing in a disciplined instrument with teeth.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLIANCE -->
+    <section class="section section-alt" id="compliance">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Compliance & Disclaimers</div>
+          <h2 class="section-title">Straightforward, no-bullshyt disclosures.</h2>
+          <p class="section-body">
+            Apex operates with a transparency-first mindset. The note is real. The obligations are real. The risks
+            are real. Our role is to keep structure and enforcement at the center, not hype.
+          </p>
+        </div>
+        <div class="card">
+          <p class="section-body" style="font-size: 12px;">
+            The information on this website is for informational purposes only and does not constitute an offer
+            to sell or a solicitation of an offer to buy any security, nor does it constitute investment, legal,
+            or tax advice. Apex Adaptation Capital does not pool investor funds, does not custody capital, and does
+            not provide personalized investment recommendations.
+          </p>
+          <br />
+          <p class="section-body" style="font-size: 12px;">
+            Any decision to participate in a private credit arrangement or note-backed allocation should be made
+            only after consultation with independent legal, tax, and financial professionals. All private credit
+            carries risk, including the potential loss of principal. Past behavior of any shop or operator is not
+            a guarantee of future performance.
+          </p>
+          <br />
+          <p class="section-body" style="font-size: 12px;">
+            By engaging with Apex materials, you acknowledge that Apex’s role is limited to structuring, underwriting,
+            monitoring, and enforcing discipline around the Apex Yield Note AYN-12™ and associated rules and policies.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">© <span id="year"></span> Apex Adaptation Capital. All rights reserved.</div>
+        <div style="font-size: 11px; color: var(--text-muted);">
+          Apex Yield Note AYN-12™ • Private Credit • Exotic Automotive Vertical
+        </div>
+      </div>
+      <div class="footer-bottom">
+        This site is not a solicitation or offer of securities. Apex does not guarantee returns, outcomes, or performance. 
+        All structures, notes, and agreements should be reviewed independently by qualified counsel before use.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Small JS just to keep year updated
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
